@@ -1,0 +1,32 @@
+databases:
+  - name: prod_postgres
+    type: postgresql
+    host: localhost
+    port: 5432
+    dbname: mydb
+    user: db_sentinel_ro
+    password: "${DB_PASSWORD}"
+
+  - name: prod_mysql
+    type: mysql
+    host: localhost
+    port: 3306
+    dbname: appdb
+    user: db_sentinel_ro
+    password: "${MYSQL_PASSWORD}"
+
+backup:
+  output_dir: /var/backups/db-sentinel
+  retention_days: 14
+  compression: gzip
+  verify_restore: true
+  temp_db_prefix: sentinel_verify_
+
+alerting:
+  webhook_url: "${SLACK_WEBHOOK_URL}"
+  on_failure: true
+  on_success: false
+
+audit_log:
+  enabled: true
+  table: public.db_sentinel_audit_log
